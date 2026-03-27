@@ -1,0 +1,342 @@
+:root {
+    /* Colors - More vibrant emerald */
+    --bg-dark: #0a0a0c;
+    --lamp-color: #10b981; /* Emerald 500 */
+    --lamp-dark: #065f46;
+    --light-color: rgba(255, 255, 150, 0.4);
+    --light-inner: rgba(255, 255, 220, 0.9);
+    --accent: #10b981;
+    --text-primary: #ffffff;
+    --text-secondary: #94a3b8;
+    --input-bg: rgba(255, 255, 255, 0.1);
+    --input-border: rgba(255, 255, 255, 0.2);
+    
+    /* Animation Values */
+    --pull-amount: 0px;
+    --light-opacity: 0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background Effect */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%);
+    z-index: -1;
+    transition: background 0.4s ease;
+}
+
+body.light-on .background-overlay {
+    background: radial-gradient(circle at 30% 50%, #1e293b 0%, #020617 100%);
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.layout-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: fit-content;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* --- Lamp Section --- */
+.lamp-section {
+    position: relative;
+    z-index: 10;
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    display: flex;
+    justify-content: center;
+    width: 30rem;
+}
+
+body.light-on .lamp-section {
+    transform: translateX(-15rem); /* Slide left like butter */
+}
+
+.lamp-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lamp {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Lamp Head (the shade) */
+.lamp-head {
+    width: 14rem;
+    height: 11rem;
+    background: linear-gradient(135deg, var(--lamp-color) 0%, var(--lamp-dark) 100%);
+    clip-path: polygon(25% 0%, 75% 0%, 100% 100%, 0% 100%);
+    border-radius: 8px;
+    z-index: 5;
+    position: relative;
+    transition: transform 0.3s ease;
+    box-shadow: inset 0 2px 10px rgba(255,255,255,0.2);
+}
+
+/* Cute Face */
+.lamp-face {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.eyes {
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.eye {
+    width: 0.7rem;
+    height: 0.7rem;
+    background: #020617;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.mouth {
+    width: 1.2rem;
+    height: 0.6rem;
+    background: #020617;
+    border-radius: 0 0 1rem 1rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.tongue {
+    position: absolute;
+    bottom: -0.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0.6rem;
+    height: 0.5rem;
+    background: #ef4444;
+    border-radius: 0 0 0.4rem 0.4rem;
+    opacity: 0;
+    transition: 0.3s ease;
+}
+
+body.light-on .tongue {
+    opacity: 1;
+}
+
+body.light-on .eye {
+    height: 0.2rem;
+    border-radius: 2px;
+}
+
+/* Stand and Base */
+.lamp-stand {
+    width: 1rem;
+    height: 14rem;
+    background: linear-gradient(to right, #e2e8f0, #cbd5e1);
+}
+
+.lamp-base {
+    width: 9rem;
+    height: 1.2rem;
+    background: #94a3b8;
+    border-radius: 50% 50% 0 0;
+}
+
+/* GIGGLY THREAD (Pull Cord) */
+.pull-cord-container {
+    position: absolute;
+    top: 11rem; /* Moved down to match shorter cord */
+    right: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: grab;
+    z-index: 15;
+}
+
+.cord {
+    width: 2px;
+    background: #64748b;
+    height: calc(5rem + var(--pull-amount)); /* Reduced from 8rem to 5rem */
+    /* No transition here for instant 1:1 sync with mouse */
+    animation: wiggle 4s ease-in-out infinite;
+    transform-origin: top;
+}
+
+.cord-handle {
+    width: 0.8rem;
+    height: 1.8rem;
+    background: #f8fafc;
+    border-radius: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    position: relative;
+    top: -2px;
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(1deg); }
+    50% { transform: rotate(-1deg); }
+}
+
+/* LIGHT CONE */
+.light-cone {
+    position: absolute;
+    top: 11rem;
+    width: 25rem;
+    height: 35rem;
+    background: radial-gradient(ellipse at top, var(--light-inner) 0%, transparent 70%);
+    clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+    opacity: 0; /* Changed to fixed 0, will be 1 via class */
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.3s ease;
+}
+
+body.light-on .light-cone {
+    opacity: 1;
+}
+
+.particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(#fff 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.2;
+    animation: float 20s linear infinite;
+}
+
+@keyframes float {
+    from { background-position: 0 0; }
+    to { background-position: 100px 400px; }
+}
+
+/* --- Login Section --- */
+.login-section {
+    width: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateX(4rem) rotateY(-10deg);
+    transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    display: flex;
+    align-items: center;
+}
+
+body.light-on .login-section {
+    width: 28rem;
+    opacity: 1;
+    transform: translateX(0) rotateY(0);
+}
+
+.login-card {
+    background: rgba(15, 23, 42, 0.85); /* Less transparent as requested */
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem;
+    border-radius: 1.5rem;
+    width: 26rem;
+    height: 30rem; /* Same height as lamp roughly */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.login-card h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.input-group {
+    margin-bottom: 1.2rem;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 0.75rem;
+    color: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    border-color: var(--accent);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 0.9rem;
+    background: var(--accent);
+    color: #020617;
+    border: none;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 1rem;
+}
+
+.login-btn:hover {
+    background: #34d399;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+    .layout-wrapper {
+        flex-direction: column;
+    }
+    body.light-on .lamp-section { transform: translateY(-5rem); }
+    body.light-on .login-section { width: 90vw; transform: translateY(0); }
+}

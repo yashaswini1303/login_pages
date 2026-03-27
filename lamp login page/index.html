@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motion Lamp Login - aesthetic & Cute</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+    <div class="background-overlay"></div>
+    
+    <main class="container">
+        <!-- New Layout Wrapper -->
+        <div class="layout-wrapper" id="layoutWrapper">
+            <!-- Lamp Section -->
+            <div class="lamp-section">
+                <div class="lamp-wrapper">
+                    <div class="lamp">
+                        <div class="lamp-head">
+                            <div class="lamp-face">
+                                <div class="eyes">
+                                    <div class="eye left"></div>
+                                    <div class="eye right"></div>
+                                </div>
+                                <div class="mouth">
+                                    <div class="tongue"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lamp-stand"></div>
+                        <div class="lamp-base"></div>
+                        <div class="light-cone">
+                            <div class="particles"></div>
+                        </div>
+                    </div>
+
+                    <!-- Pull Cord (Giggly Thread) -->
+                    <div class="pull-cord-container">
+                        <div class="cord"></div>
+                        <div class="cord-handle" id="pullHandle"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Section (Initially hidden) -->
+            <div class="login-section" id="loginSection">
+                <div class="login-card">
+                    <h1>Welcome Back</h1>
+                    <p>Unlock your aesthetic space.</p>
+                    
+                    <form onsubmit="return false;">
+                        <div class="input-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" placeholder="Enter your username" autocomplete="off">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="••••••••">
+                        </div>
+
+                        <div class="form-actions">
+                            <a href="#" class="forgot-link">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="login-btn">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
